@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-paper-lift: var(--paper-lift);
+  --color-paper-inset: var(--paper-inset);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-dither-ink: var(--dither-ink);
+  --color-dither-paper: var(--dither-paper);
+  --color-dither-blue: var(--dither-color-blue);
+  --color-dither-purple: var(--dither-color-purple);
+  --color-dither-green: var(--dither-color-green);
+  --color-dither-pink: var(--dither-color-pink);
+  --color-dither-orange: var(--dither-color-orange);
+  --color-dither-red: var(--dither-color-red);
+  --color-dither-grey: var(--dither-color-grey);
+}
+
+@layer base {
+  :root {
+    --paper: #f5f3ee;
+    --paper-lift: #ece9e1;
+    --paper-inset: #e6e2d8;
+    --ink: #1a1a18;
+    --ink-secondary: #52504a;
+    --ink-muted: #706d64;
+    --hairline: rgba(26, 26, 24, 0.12);
+    --hairline-strong: rgba(26, 26, 24, 0.24);
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --primary: var(--ink);
+    --border: var(--hairline);
+    --dither-ink: var(--ink);
+    --dither-paper: var(--paper);
+    --dither-cell: 1px;
+    --dither-color-blue: oklch(0.56 0.18 248);
+    --dither-color-purple: oklch(0.53 0.22 302);
+    --dither-color-green: oklch(0.58 0.15 152);
+    --dither-color-pink: oklch(0.58 0.21 355);
+    --dither-color-orange: oklch(0.64 0.17 52);
+    --dither-color-red: oklch(0.55 0.21 27);
+    --dither-color-grey: oklch(0.55 0 0);
+    --dither-bloom: 0.6;
+  }
+
+  .dark {
+    --paper: #121211;
+    --paper-lift: #1a1a18;
+    --paper-inset: #0d0d0c;
+    --ink: #eae6dc;
+    --ink-secondary: #a6a196;
+    --ink-muted: #7c786e;
+    --hairline: rgba(234, 230, 220, 0.1);
+    --hairline-strong: rgba(234, 230, 220, 0.22);
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --primary: var(--ink);
+    --border: var(--hairline);
+    --dither-ink: var(--ink);
+    --dither-paper: var(--paper);
+    --dither-cell: 1px;
+    --dither-color-blue: oklch(0.72 0.14 240);
+    --dither-color-purple: oklch(0.7 0.18 304);
+    --dither-color-green: oklch(0.78 0.17 152);
+    --dither-color-pink: oklch(0.74 0.17 354);
+    --dither-color-orange: oklch(0.79 0.15 62);
+    --dither-color-red: oklch(0.68 0.2 25);
+    --dither-color-grey: oklch(0.66 0 0);
+    --dither-bloom: 1;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes wave-glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .theme-transition {
+    transition-property: color, background-color, border-color, outline-color, box-shadow;
+    transition-duration: 2000ms;
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .wave-glyph {
+    animation: wave-glyph-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
